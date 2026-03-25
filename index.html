@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Khanna Clinic & Diagnostics | Dharamshala</title>
+    <meta name="description" content="Khanna Clinic & Diagnostics offers expert healthcare, digital X-ray, ECG, and laboratory services in Dharamshala.">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        blue: {
+                            50: '#eff6ff',
+                            100: '#dbeafe',
+                            200: '#bfdbfe',
+                            300: '#93c5fd',
+                            400: '#60a5fa',
+                            500: '#3b82f6',
+                            600: '#2563eb',
+                            700: '#1d4ed8',
+                            800: '#1e40af',
+                            900: '#1e3a8a',
+                        },
+                    },
+                },
+            },
+        }
+    </script>
+    
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <style>
+        .backdrop-blur-md {
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .animate-ping {
+            animation: ping 1s cubic-bezier(0, 0, 0.2, 1) infinite;
+        }
+        @keyframes ping {
+            75%, 100% {
+                transform: scale(2);
+                opacity: 0;
+            }
+        }
+        .faq-content {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease-out, padding 0.3s ease;
+        }
+        .faq-item.active .faq-content {
+            max-height: 500px;
+            padding-bottom: 1.5rem;
+        }
+        .faq-item.active .chevron {
+            transform: rotate(180deg);
+        }
+        #mobile-menu {
+            transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+            transform: translateY(-100%);
+            opacity: 0;
+            pointer-events: none;
+        }
+        #mobile-menu.active {
+            transform: translateY(0);
+            opacity: 1;
+            pointer-events: auto;
+        }
+    </style>
+</head>
+<body class="font-sans text-gray-900 bg-white selection:bg-blue-100 selection:text-blue-900">
+
+    <!-- Navbar -->
+    <nav class="fixed top-0 left-0 w-full bg-white/90 backdrop-blur-md z-50 border-b border-gray-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <div class="flex items-center">
+                    <a href="#home" class="text-xl sm:text-2xl font-bold text-blue-600 tracking-tight">
+                        Khanna Clinic & Diagnostics
+                    </a>
+                </div>
+
+                <div class="hidden md:flex items-center space-x-8">
+                    <a href="#home" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Home</a>
+                    <a href="#services" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Services</a>
+                    <a href="#about" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">About</a>
+                    <a href="#facilities" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Facilities</a>
+                    <a href="#faq" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">FAQ</a>
+                    <a href="#contact" class="text-sm font-medium text-gray-600 hover:text-blue-600 transition-colors">Contact</a>
+                    <div class="flex items-center space-x-4 ml-4">
+                        <a href="tel:01892292407" class="p-2 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 transition-colors" title="Call Us">
+                            <i data-lucide="phone" class="w-4 h-4"></i>
+                        </a>
+                        <a href="mailto:dranupamkhanna@gmail.com" class="p-2 bg-blue-50 text-blue-600 rounded-full hover:bg-blue-100 transition-colors" title="Email Us">
+                            <i data-lucide="mail" class="w-4 h-4"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div class="md:hidden flex items-center">
+                    <button id="menu-toggle" class="p-2 text-gray-600 hover:text-blue-600 focus:outline-none transition-colors">
+                        <i data-lucide="menu" id="menu-icon" class="w-7 h-7"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile menu -->
+        <div id="mobile-menu" class="md:hidden bg-white fixed inset-0 top-20 z-40 overflow-y-auto h-screen">
+            <div class="px-4 py-8 space-y-6 flex flex-col items-center">
+                <a href="#home" class="mobile-link text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Home</a>
+                <a href="#services" class="mobile-link text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Services</a>
+                <a href="#about" class="mobile-link text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">About</a>
+                <a href="#facilities" class="mobile-link text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Facilities</a>
+                <a href="#faq" class="mobile-link text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">FAQ</a>
+                <a href="#contact" class="mobile-link text-2xl font-bold text-gray-800 hover:text-blue-600 transition-colors">Contact</a>
+                <div class="pt-8 flex flex-col items-center space-y-6 w-full">
+                    <div class="w-full h-px bg-gray-100"></div>
+                    <div class="flex space-x-8">
+                        <a href="tel:01892292407" class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center hover:bg-blue-100 transition-colors">
+                            <i data-lucide="phone" class="w-8 h-8"></i>
+                        </a>
+                        <a href="mailto:dranupamkhanna@gmail.com" class="w-16 h-16 bg-blue-50 text-blue-600 rounded-2xl flex items-center justify-center hover:bg-blue-100 transition-colors">
+                            <i data-lucide="mail" class="w-8 h-8"></i>
+                        </a>
+                    </div>
+                    <p class="text-gray-500 text-center text-sm">
+                        01892292407<br>
+                        dranupamkhanna@gmail.com
+                    </p>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero -->
+    <section id="home" class="pt-32 pb-20 px-4 sm:px-6 lg:px-8 bg-gradient-to-br from-blue-50 to-white overflow-hidden">
+        <div class="max-w-7xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+            <div>
+                <div class="inline-flex items-center space-x-2 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold uppercase tracking-wider mb-6">
+                    <span class="relative flex h-2 w-2">
+                        <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75"></span>
+                        <span class="relative inline-flex rounded-full h-2 w-2 bg-blue-500"></span>
+                    </span>
+                    <span>Now Open: 08:00 AM - 01:30 PM</span>
+                </div>
+                <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-gray-900 leading-tight mb-6">
+                    Your Health, Our <span class="text-blue-600">Priority</span>
+                </h1>
+                <p class="text-base sm:text-lg text-gray-600 mb-8 max-w-lg leading-relaxed">
+                    Khanna Clinic & Diagnostics offers healthcare with a difference. We provide expert consultation, digital X-ray, ECG, and laboratory services at your doorstep in Dharamshala.
+                </p>
+                <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-4">
+                    <a href="tel:01892292407" class="inline-flex items-center justify-center px-8 py-4 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 group w-full sm:w-auto">
+                        Call Now <i data-lucide="phone" class="ml-2 w-4 h-4 group-hover:rotate-12 transition-transform"></i>
+                    </a>
+                    <a href="#services" class="inline-flex items-center justify-center px-8 py-4 bg-white text-gray-900 border border-gray-200 rounded-xl font-bold hover:bg-gray-50 transition-all w-full sm:w-auto">
+                        Our Services <i data-lucide="arrow-right" class="ml-2 w-4 h-4"></i>
+                    </a>
+                </div>
+                <div class="mt-10 flex items-center space-x-6 text-sm text-gray-500">
+                    <div class="flex items-center">
+                        <i data-lucide="clock" class="mr-2 text-blue-500 w-4 h-4"></i>
+                        <span>Mon - Sat</span>
+                    </div>
+                    <div class="flex items-center">
+                        <div class="w-1 h-1 bg-gray-300 rounded-full mx-2"></div>
+                        <span>Closed on Sunday</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="relative">
+                <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                    <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAweo1G9mXw8_qNGDyzvB4vXoMIETPYvaMnMytjUQt2NtIljAd4syvj3_Iz5ZE2_UwvUCWVNgf2_0aRK_Phn7iCrU_V2ikYwtWAx0jRu69_k3-yAqB9E4wVkH8bdP23B7Qs55c6QQ=s1360-w1360-h1020-rw" alt="Clinic Interior" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+                    <div class="absolute inset-0 bg-blue-600/10 mix-blend-multiply"></div>
+                </div>
+                <div class="absolute -bottom-6 -left-6 bg-white p-6 rounded-2xl shadow-xl border border-gray-50 hidden sm:block">
+                    <div class="flex items-center space-x-4">
+                        <div class="w-12 h-12 bg-blue-100 rounded-full flex items-center justify-center text-blue-600">
+                            <i data-lucide="clock" class="w-6 h-6"></i>
+                        </div>
+                        <div>
+                            <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Opening Hours</p>
+                            <p class="text-sm font-bold text-gray-900">08:00 AM - 01:30 PM</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services -->
+    <section id="services" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">
+                    Our Comprehensive <span class="text-blue-600">Services</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    We offer a wide range of diagnostic and healthcare services with the latest technology and expert care.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Blood Test -->
+                <div class="group p-8 bg-gray-50 rounded-3xl border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="droplet" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Blood Test</h3>
+                    <p class="text-gray-600 leading-relaxed">Comprehensive blood analysis including specialized tests reported by Dr Lal Path Labs.</p>
+                </div>
+                <!-- Digital X-RAY -->
+                <div class="group p-8 bg-gray-50 rounded-3xl border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="scan" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Digital X-RAY</h3>
+                    <p class="text-gray-600 leading-relaxed">High-quality digital imaging for accurate diagnosis with emergency services available.</p>
+                </div>
+                <!-- ECG -->
+                <div class="group p-8 bg-gray-50 rounded-3xl border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="activity" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">ECG</h3>
+                    <p class="text-gray-600 leading-relaxed">Electrocardiogram services for heart health monitoring, available for emergencies.</p>
+                </div>
+                <!-- Laboratory -->
+                <div class="group p-8 bg-gray-50 rounded-3xl border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="flask-conical" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Laboratory</h3>
+                    <p class="text-gray-600 leading-relaxed">Full-service diagnostic laboratory for urine, sputum, and other pathological tests.</p>
+                </div>
+                <!-- Home Collection -->
+                <div class="group p-8 bg-gray-50 rounded-3xl border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="home" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Home Sample Collection</h3>
+                    <p class="text-gray-600 leading-relaxed">Convenient home collection facility for blood and other pathological tests.</p>
+                </div>
+                <!-- Consultation -->
+                <div class="group p-8 bg-gray-50 rounded-3xl border border-transparent hover:border-blue-100 hover:bg-white hover:shadow-xl hover:shadow-blue-50 transition-all duration-300">
+                    <div class="w-14 h-14 bg-blue-100 text-blue-600 rounded-2xl flex items-center justify-center mb-6 group-hover:scale-110 transition-transform">
+                        <i data-lucide="stethoscope" class="w-7 h-7"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-gray-900 mb-3 group-hover:text-blue-600 transition-colors">Consultation</h3>
+                    <p class="text-gray-600 leading-relaxed">Expert medical consultation with Dr. Anupam Khanna.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="py-24 px-4 sm:px-6 lg:px-8 bg-gray-50 overflow-hidden">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
+                <div class="relative">
+                    <div class="relative rounded-3xl overflow-hidden shadow-2xl">
+                        <img src="https://lh3.googleusercontent.com/gps-cs-s/AHVAwerDG8ndgdrlH1hdffEvZSkFwa_MLuU6t6HDc6DPRC9FoHiNpRylAXfrQv5Q66_hiYStzQVDlF2ct7KK2oa6NSPbxtIXOUSKjMnqcjammV7Av9w0j_MRm17Iy6V4kfBVoFhIh9Ue=s1360-w1360-h1020-rw" alt="Dr. Anupam Khanna" class="w-full h-full object-cover" referrerPolicy="no-referrer">
+                        <div class="absolute inset-0 bg-blue-600/10 mix-blend-multiply"></div>
+                    </div>
+                    <div class="absolute -bottom-10 -right-10 bg-blue-600 p-10 rounded-3xl shadow-2xl hidden lg:block">
+                        <div class="text-white">
+                            <p class="text-4xl font-bold mb-1">15+</p>
+                            <p class="text-sm font-medium opacity-80 uppercase tracking-widest">Years of Excellence</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
+                        About <span class="text-blue-600">Khanna Clinic & Diagnostics</span>
+                    </h2>
+                    <p class="text-lg text-gray-600 mb-8 leading-relaxed">
+                        Khanna Clinic & Diagnostics aims at offering healthcare with a difference to the people in the region. The patient's well-being is the first and foremost priority at Khanna Clinic & Diagnostics. We are glad to see that the people of the area are taking full benefits of the facilities being provided by us, at their doorstep.
+                    </p>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-10">
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle-2" class="text-blue-500 flex-shrink-0 mt-1 w-4 h-4"></i>
+                            <span class="text-gray-700 font-medium text-sm sm:text-base">Patient well-being is our first priority</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle-2" class="text-blue-500 flex-shrink-0 mt-1 w-4 h-4"></i>
+                            <span class="text-gray-700 font-medium text-sm sm:text-base">Home sample collection facility available</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle-2" class="text-blue-500 flex-shrink-0 mt-1 w-4 h-4"></i>
+                            <span class="text-gray-700 font-medium text-sm sm:text-base">Emergency ECG and Digital X-ray services</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle-2" class="text-blue-500 flex-shrink-0 mt-1 w-4 h-4"></i>
+                            <span class="text-gray-700 font-medium text-sm sm:text-base">Collection centre for Dr Lal Path Labs</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle-2" class="text-blue-500 flex-shrink-0 mt-1 w-4 h-4"></i>
+                            <span class="text-gray-700 font-medium text-sm sm:text-base">Modern diagnostic equipment</span>
+                        </div>
+                        <div class="flex items-start space-x-3">
+                            <i data-lucide="check-circle-2" class="text-blue-500 flex-shrink-0 mt-1 w-4 h-4"></i>
+                            <span class="text-gray-700 font-medium text-sm sm:text-base">Expert consultation at your doorstep</span>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-3 gap-4 sm:gap-8 pt-8 border-t border-gray-200">
+                        <div class="text-center sm:text-left">
+                            <div class="flex flex-col sm:flex-row items-center sm:items-start sm:space-x-2 text-blue-600 mb-2">
+                                <i data-lucide="award" class="mb-1 sm:mb-0 w-4 h-4"></i>
+                                <span class="text-xl sm:text-2xl font-bold text-gray-900 leading-none">15+</span>
+                            </div>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-semibold uppercase tracking-wider">Years Experience</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <div class="flex flex-col sm:flex-row items-center sm:items-start sm:space-x-2 text-blue-600 mb-2">
+                                <i data-lucide="users" class="mb-1 sm:mb-0 w-4 h-4"></i>
+                                <span class="text-xl sm:text-2xl font-bold text-gray-900 leading-none">10k+</span>
+                            </div>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-semibold uppercase tracking-wider">Happy Patients</p>
+                        </div>
+                        <div class="text-center sm:text-left">
+                            <div class="flex flex-col sm:flex-row items-center sm:items-start sm:space-x-2 text-blue-600 mb-2">
+                                <i data-lucide="user" class="mb-1 sm:mb-0 w-4 h-4"></i>
+                                <span class="text-xl sm:text-2xl font-bold text-gray-900 leading-none">10+</span>
+                            </div>
+                            <p class="text-[10px] sm:text-xs text-gray-500 font-semibold uppercase tracking-wider">Expert Staff</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities -->
+    <section id="facilities" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-7xl mx-auto">
+            <div class="text-center mb-16">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">
+                    Our Facilities & <span class="text-blue-600">Timing</span>
+                </h2>
+                <p class="text-lg text-gray-600 max-w-2xl mx-auto">
+                    We are committed to providing timely and efficient diagnostic services.
+                </p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                <div class="p-6 sm:p-10 bg-blue-50 rounded-3xl border border-blue-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left space-y-4 sm:space-y-0 sm:space-x-6 hover:shadow-lg hover:shadow-blue-100 transition-all">
+                    <div class="w-16 h-16 bg-white text-blue-600 rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
+                        <i data-lucide="clock" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">General Consultation & Tests</h3>
+                        <p class="text-blue-700 font-semibold text-lg">08:00 AM to 01:30 PM (Mon - Sat)</p>
+                        <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-4 text-sm text-gray-500">
+                            <div class="flex items-center">
+                                <i data-lucide="calendar" class="mr-2 w-4 h-4"></i>
+                                <span>Mon - Sat</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="shield-check" class="mr-2 w-4 h-4"></i>
+                                <span>Quality Assured</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="p-6 sm:p-10 bg-blue-50 rounded-3xl border border-blue-100 flex flex-col sm:flex-row items-center sm:items-start text-center sm:text-left space-y-4 sm:space-y-0 sm:space-x-6 hover:shadow-lg hover:shadow-blue-100 transition-all">
+                    <div class="w-16 h-16 bg-white text-blue-600 rounded-2xl flex items-center justify-center shadow-sm flex-shrink-0">
+                        <i data-lucide="clock" class="w-8 h-8"></i>
+                    </div>
+                    <div>
+                        <h3 class="text-xl font-bold text-gray-900 mb-2">Emergency ECG & X-RAY</h3>
+                        <p class="text-blue-700 font-semibold text-lg">Available during working hours</p>
+                        <div class="mt-4 flex flex-wrap justify-center sm:justify-start gap-4 text-sm text-gray-500">
+                            <div class="flex items-center">
+                                <i data-lucide="calendar" class="mr-2 w-4 h-4"></i>
+                                <span>Mon - Sat</span>
+                            </div>
+                            <div class="flex items-center">
+                                <i data-lucide="shield-check" class="mr-2 w-4 h-4"></i>
+                                <span>Quality Assured</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-16 p-8 sm:p-12 bg-gray-900 rounded-3xl text-white relative overflow-hidden">
+                <div class="relative z-10 grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <div>
+                        <h3 class="text-2xl sm:text-3xl font-bold mb-4">Home Sample Collection</h3>
+                        <p class="text-gray-400 text-base sm:text-lg mb-8 leading-relaxed">
+                            We now announce home sample collection facility for pathological tests. Call us to schedule a collection at your convenience.
+                        </p>
+                        <div class="flex flex-col sm:flex-row space-y-4 sm:space-y-0 sm:space-x-6">
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="clock" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-medium">Fast Results</span>
+                            </div>
+                            <div class="flex items-center space-x-3">
+                                <div class="w-10 h-10 bg-blue-600 rounded-full flex items-center justify-center flex-shrink-0">
+                                    <i data-lucide="shield-check" class="w-5 h-5"></i>
+                                </div>
+                                <span class="font-medium">Safe & Hygienic</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="flex justify-center lg:justify-end">
+                        <a href="tel:9805398355" class="w-full sm:w-auto px-10 py-5 bg-white text-gray-900 rounded-2xl font-bold text-lg sm:text-xl hover:bg-gray-100 transition-all shadow-2xl shadow-white/10 text-center">
+                            Call: 9805398355
+                        </a>
+                    </div>
+                </div>
+                <div class="absolute top-0 right-0 w-64 h-64 bg-blue-600/20 rounded-full -mr-32 -mt-32 blur-3xl"></div>
+                <div class="absolute bottom-0 left-0 w-64 h-64 bg-blue-600/20 rounded-full -ml-32 -mb-32 blur-3xl"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="py-24 px-4 sm:px-6 lg:px-8 bg-white">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16">
+                <div class="inline-flex items-center justify-center p-3 bg-blue-50 text-blue-600 rounded-2xl mb-4">
+                    <i data-lucide="help-circle" class="w-6 h-6"></i>
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-4">
+                    Frequently Asked <span class="text-blue-600">Questions</span>
+                </h2>
+                <p class="text-lg text-gray-600">
+                    Find answers to some of the most common questions about our services and procedures.
+                </p>
+            </div>
+
+            <div class="space-y-4">
+                <!-- FAQ Item 1 -->
+                <div class="faq-item border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                        <span class="text-lg font-bold text-gray-900 transition-colors">What are the clinic's working hours?</span>
+                        <i data-lucide="chevron-down" class="chevron text-gray-400 flex-shrink-0 w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 leading-relaxed">
+                        The clinic is open from 08:00 AM to 01:30 PM, Monday through Saturday. We are closed on Sundays.
+                    </div>
+                </div>
+                <!-- FAQ Item 2 -->
+                <div class="faq-item border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                        <span class="text-lg font-bold text-gray-900 transition-colors">Do you offer home sample collection?</span>
+                        <i data-lucide="chevron-down" class="chevron text-gray-400 flex-shrink-0 w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 leading-relaxed">
+                        Yes, we provide home sample collection for all pathological tests. You can call us at 9805398355 to schedule a collection.
+                    </div>
+                </div>
+                <!-- FAQ Item 3 -->
+                <div class="faq-item border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                        <span class="text-lg font-bold text-gray-900 transition-colors">Are emergency services available?</span>
+                        <i data-lucide="chevron-down" class="chevron text-gray-400 flex-shrink-0 w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 leading-relaxed">
+                        We offer emergency ECG and Digital X-ray services during our working hours (08:00 AM - 01:30 PM).
+                    </div>
+                </div>
+                <!-- FAQ Item 4 -->
+                <div class="faq-item border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                        <span class="text-lg font-bold text-gray-900 transition-colors">Which laboratory do you partner with?</span>
+                        <i data-lucide="chevron-down" class="chevron text-gray-400 flex-shrink-0 w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 leading-relaxed">
+                        We are a collection centre for Dr Lal Path Labs, ensuring high-quality and accurate diagnostic reports.
+                    </div>
+                </div>
+                <!-- FAQ Item 5 -->
+                <div class="faq-item border border-gray-100 bg-gray-50 rounded-2xl overflow-hidden transition-all duration-300">
+                    <button class="faq-toggle w-full px-6 py-5 flex items-center justify-between text-left focus:outline-none">
+                        <span class="text-lg font-bold text-gray-900 transition-colors">Where is the clinic located?</span>
+                        <i data-lucide="chevron-down" class="chevron text-gray-400 flex-shrink-0 w-5 h-5 transition-transform"></i>
+                    </button>
+                    <div class="faq-content px-6 text-gray-600 leading-relaxed">
+                        The clinic is located in Jogiwara, Dharamshala, Mcleodganj, Himachal Pradesh.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" class="py-24 px-4 sm:px-6 lg:px-8 bg-blue-50 relative overflow-hidden">
+        <div class="absolute top-0 right-0 w-96 h-96 bg-blue-100/50 rounded-full -mr-48 -mt-48 blur-3xl"></div>
+        <div class="absolute bottom-0 left-0 w-96 h-96 bg-blue-100/50 rounded-full -ml-48 -mb-48 blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto relative z-10 text-center lg:text-left">
+            <div class="flex flex-col items-center lg:items-start">
+                <h2 class="text-3xl sm:text-4xl font-extrabold text-gray-900 mb-6">
+                    Get in <span class="text-blue-600">Touch</span>
+                </h2>
+                <p class="text-lg text-gray-600 mb-12 leading-relaxed max-w-3xl">
+                    Have a question or need to schedule a test? Reach out to us. We are here to help you with your diagnostic needs.
+                </p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 w-full mb-16">
+                    <div class="flex flex-col items-center lg:items-start space-y-4">
+                        <div class="w-14 h-14 bg-white text-blue-600 rounded-2xl flex items-center justify-center shadow-sm border border-gray-100">
+                            <i data-lucide="map-pin" class="w-7 h-7"></i>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h4 class="text-lg font-bold text-gray-900 mb-1">Our Location</h4>
+                            <p class="text-gray-600 mb-2">Jogiwara, Dharamshala, Mcleodganj, Himachal Pradesh</p>
+                            <button id="copy-address" class="inline-flex items-center text-sm font-semibold text-blue-600 hover:text-blue-700 transition-colors">
+                                <i data-lucide="copy" class="mr-1 w-3.5 h-3.5"></i> <span id="copy-text">Copy Address</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center lg:items-start space-y-4">
+                        <div class="w-14 h-14 bg-white text-blue-600 rounded-2xl flex items-center justify-center shadow-sm border border-gray-100">
+                            <i data-lucide="phone" class="w-7 h-7"></i>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h4 class="text-lg font-bold text-gray-900 mb-1">Phone Numbers</h4>
+                            <div class="flex flex-col space-y-1">
+                                <a href="tel:01892292407" class="text-gray-600 hover:text-blue-600 transition-colors">01892292407</a>
+                                <a href="tel:9805398355" class="text-gray-600 hover:text-blue-600 transition-colors">9805398355</a>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center lg:items-start space-y-4">
+                        <div class="w-14 h-14 bg-white text-blue-600 rounded-2xl flex items-center justify-center shadow-sm border border-gray-100">
+                            <i data-lucide="mail" class="w-7 h-7"></i>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h4 class="text-lg font-bold text-gray-900 mb-1">Email Address</h4>
+                            <a href="mailto:dranupamkhanna@gmail.com" class="text-gray-600 hover:text-blue-600 transition-colors">dranupamkhanna@gmail.com</a>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center lg:items-start space-y-4">
+                        <div class="w-14 h-14 bg-white text-blue-600 rounded-2xl flex items-center justify-center shadow-sm border border-gray-100">
+                            <i data-lucide="clock" class="w-7 h-7"></i>
+                        </div>
+                        <div class="text-center lg:text-left">
+                            <h4 class="text-lg font-bold text-gray-900 mb-1">Working Hours</h4>
+                            <p class="text-gray-600">08:00 AM - 01:30 PM (Mon - Sat)</p>
+                            <p class="text-blue-600 font-medium">Closed on Sunday</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="w-full bg-white p-8 sm:p-10 rounded-3xl shadow-xl border border-gray-100">
+                    <div class="max-w-3xl mx-auto text-center">
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Visit Our Clinic</h3>
+                        <p class="text-gray-600 mb-8 text-lg">We are located in the heart of Mcleodganj. Click below to get precise directions from your current location.</p>
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 max-w-xl mx-auto">
+                            <a href="https://www.google.com/maps/dir/?api=1&destination=Jogiwara+Road+Mcleodganj+Dharamshala" target="_blank" rel="noopener noreferrer" class="py-5 bg-blue-600 text-white rounded-2xl font-bold hover:bg-blue-700 transition-all shadow-lg shadow-blue-200 flex items-center justify-center space-x-3 group text-lg">
+                                <span>Get Directions</span>
+                                <i data-lucide="map-pin" class="group-hover:scale-110 transition-transform w-5.5 h-5.5"></i>
+                            </a>
+                            <a href="tel:01892292407" class="py-5 bg-gray-50 text-gray-900 border border-gray-200 rounded-2xl font-bold hover:bg-gray-100 transition-all flex items-center justify-center space-x-3 group text-lg">
+                                <span>Call Clinic</span>
+                                <i data-lucide="phone" class="group-hover:rotate-12 transition-transform w-5.5 h-5.5"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-100 pt-20 pb-10 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12 mb-16">
+                <div>
+                    <h3 class="text-2xl font-bold text-blue-600 mb-6">Khanna Clinic & Diagnostics</h3>
+                    <p class="text-gray-500 leading-relaxed mb-8">
+                        Offering healthcare with a difference to the people in the region. The patient's well-being is our first and foremost priority.
+                    </p>
+                    <div class="flex space-x-4">
+                        <a href="#" class="w-10 h-10 bg-gray-50 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+                            <i data-lucide="facebook" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-50 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+                            <i data-lucide="twitter" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-50 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+                            <i data-lucide="instagram" class="w-5 h-5"></i>
+                        </a>
+                        <a href="#" class="w-10 h-10 bg-gray-50 text-gray-400 rounded-full flex items-center justify-center hover:bg-blue-600 hover:text-white transition-all">
+                            <i data-lucide="linkedin" class="w-5 h-5"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-gray-900 uppercase tracking-widest mb-6">Quick Links</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#home" class="text-gray-500 hover:text-blue-600 transition-colors">Home</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-blue-600 transition-colors">Services</a></li>
+                        <li><a href="#about" class="text-gray-500 hover:text-blue-600 transition-colors">About</a></li>
+                        <li><a href="#facilities" class="text-gray-500 hover:text-blue-600 transition-colors">Facilities</a></li>
+                        <li><a href="#faq" class="text-gray-500 hover:text-blue-600 transition-colors">FAQ</a></li>
+                        <li><a href="#contact" class="text-gray-500 hover:text-blue-600 transition-colors">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-gray-900 uppercase tracking-widest mb-6">Our Services</h4>
+                    <ul class="space-y-4">
+                        <li><a href="#services" class="text-gray-500 hover:text-blue-600 transition-colors">Blood Test</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-blue-600 transition-colors">Digital X-RAY</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-blue-600 transition-colors">ECG</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-blue-600 transition-colors">Laboratory</a></li>
+                        <li><a href="#services" class="text-gray-500 hover:text-blue-600 transition-colors">Home Sample Collection</a></li>
+                    </ul>
+                </div>
+
+                <div>
+                    <h4 class="text-sm font-bold text-gray-900 uppercase tracking-widest mb-6">Newsletter</h4>
+                    <p class="text-gray-500 mb-6">Subscribe to get the latest healthcare news and updates.</p>
+                    <form class="flex space-x-2">
+                        <input type="email" placeholder="Your email" class="flex-1 px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:bg-white transition-all">
+                        <button type="button" class="px-6 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 transition-all">
+                            Join
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <div class="pt-10 border-t border-gray-100 flex flex-col md:flex-row justify-between items-center space-y-4 md:space-y-0">
+                <p class="text-sm text-gray-500">
+                    © <span id="year"></span> Khanna Clinic & Diagnostics. All rights reserved.
+                </p>
+                <div class="flex items-center text-sm text-gray-500">
+                    <span>Made with</span>
+                    <i data-lucide="heart" class="mx-1 text-red-500 fill-red-500 w-3.5 h-3.5"></i>
+                    <span>for Dharamshala</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Initialize Lucide Icons
+        lucide.createIcons();
+
+        // Set Current Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+
+        // Mobile Menu Toggle
+        const menuToggle = document.getElementById('menu-toggle');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        menuToggle.addEventListener('click', () => {
+            const isOpen = mobileMenu.classList.toggle('active');
+            document.body.style.overflow = isOpen ? 'hidden' : 'unset';
+            
+            // Toggle Icon
+            if (isOpen) {
+                menuIcon.setAttribute('data-lucide', 'x');
+            } else {
+                menuIcon.setAttribute('data-lucide', 'menu');
+            }
+            lucide.createIcons();
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+                document.body.style.overflow = 'unset';
+                menuIcon.setAttribute('data-lucide', 'menu');
+                lucide.createIcons();
+            });
+        });
+
+        // FAQ Toggle
+        const faqToggles = document.querySelectorAll('.faq-toggle');
+        faqToggles.forEach(toggle => {
+            toggle.addEventListener('click', () => {
+                const item = toggle.parentElement;
+                const isActive = item.classList.contains('active');
+                
+                // Close all other items
+                document.querySelectorAll('.faq-item').forEach(otherItem => {
+                    otherItem.classList.remove('active');
+                });
+
+                // Toggle current item
+                if (!isActive) {
+                    item.classList.add('active');
+                }
+            });
+        });
+
+        // Copy Address
+        const copyBtn = document.getElementById('copy-address');
+        const copyText = document.getElementById('copy-text');
+        const address = "Jogiwara, Dharamshala, Mcleodganj, Himachal Pradesh";
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(address).then(() => {
+                copyText.textContent = "Copied!";
+                setTimeout(() => {
+                    copyText.textContent = "Copy Address";
+                }, 2000);
+            });
+        });
+
+        // Smooth Scroll for all links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    window.scrollTo({
+                        top: target.offsetTop - 80,
+                        behavior: 'smooth'
+                    });
+                }
+            });
+        });
+    </script>
+</body>
+</html>
